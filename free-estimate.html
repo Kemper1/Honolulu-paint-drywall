@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Painting &amp; Drywall Estimate – Honolulu Paint &amp; Drywall</title>
-  <meta name="description" content="Painting and drywall repair across Oʻahu. Free estimates, same-week scheduling, and you work directly with Chad. Call (808) 459-4884.">
+  <meta name="description" content="Painting and drywall repair across Oʻahu. Free estimates, same-week scheduling, and you work directly with the owner. Call (808) 459-4884.">
   <!-- Ad landing page: kept out of Google search results so it doesn't compete with the home page. -->
   <meta name="robots" content="noindex, follow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,7 +70,7 @@
         Owned &amp; operated on Oʻahu
       </div>
       <h1>Honolulu Painting &amp; Drywall. <span>Free Estimates.</span></h1>
-      <p class="lp-sub">Interior painting, drywall repair and move-out fixes for homes, condos and rentals across Oʻahu. You work directly with Chad, start to finish.</p>
+      <p class="lp-sub">Interior painting, drywall repair and move-out fixes for homes, condos and rentals across Oʻahu. You work directly with the owner, start to finish.</p>
       <div class="lp-cta-row">
         <a href="tel:+18084594884" class="lp-btn-call js-call">
           <span class="material-symbols-outlined icon-fill">call</span>
@@ -88,7 +88,7 @@
     <!-- QUOTE FORM -->
     <div class="lp-form-card" id="quote">
       <h2>Get your free estimate</h2>
-      <p class="lp-form-note">Takes 30 seconds. Chad usually replies within 2 hours.</p>
+      <p class="lp-form-note">Takes 30 seconds. We usually reply within 2 hours.</p>
       <form class="lp-form" id="lpForm" novalidate>
         <input type="text" name="_honey" class="lp-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="lp-field">
@@ -243,7 +243,7 @@
 <section class="lp-final">
   <div class="container" style="text-align:center">
     <h2 class="headline-md" style="color:#fff">Ready for a free estimate?</h2>
-    <p class="body-md" style="color:var(--primary-fixed-dim);margin:8px auto 28px;max-width:460px">Call or text Chad directly, or send the quick form and he'll get back to you within 2 hours.</p>
+    <p class="body-md" style="color:var(--primary-fixed-dim);margin:8px auto 28px;max-width:460px">Call or text directly, or send the quick form and we'll get back to you within 2 hours.</p>
     <div class="lp-cta-row lp-cta-center">
       <a href="tel:+18084594884" class="lp-btn-call lp-btn-call-light js-call">
         <span class="material-symbols-outlined icon-fill">call</span> Call (808) 459-4884
@@ -267,7 +267,7 @@
 (function () {
   // Lead delivery. FormSubmit forwards each submission to this email address
   // (the same one already on the home page). The very first submission sends
-  // Chad a one-time "activate this form" email; click it and leads flow.
+  // the owner a one-time "activate this form" email; click it and leads flow.
   var FORM_ENDPOINT = 'https://formsubmit.co/ajax/chadprice59@gmail.com';
 
   // Call / text clicks
@@ -303,7 +303,7 @@
     var name = form.name.value.trim();
     var phone = form.phone.value.trim();
     if (!name) return showError('Please add your name.', form.name);
-    if (phone.replace(/\D/g, '').length < 7) return showError('Please add a phone number so Chad can reach you.', form.phone);
+    if (phone.replace(/\D/g, '').length < 7) return showError('Please add a phone number so we can reach you.', form.phone);
     if (form._honey.value) return; // bot
 
     btn.disabled = true;
@@ -330,7 +330,7 @@
       hpdTrack('lp_form_submit', HPD_ADS.formLabel, { job_type: data['Job type'] });
       var first = name.split(' ')[0].replace(/[<>&"]/g, '');
       form.innerHTML = '<div class="lp-success"><span class="material-symbols-outlined icon-fill">check_circle</span>' +
-        '<h3>Got it, ' + first + '!</h3><p>Chad will call or text you within 2 hours. Want to speed things up? ' +
+        '<h3>Got it, ' + first + '!</h3><p>We will call or text you within 2 hours. Want to speed things up? ' +
         '<a href="sms:+18084594884" class="js-text">Text photos to (808) 459-4884</a>.</p></div>';
     }).catch(function () {
       btn.disabled = false;
