@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Painting &amp; Drywall Estimate – Honolulu Paint &amp; Drywall</title>
+  <meta name="description" content="Painting and drywall repair across Oʻahu. Free estimates, same-week scheduling, and you work directly with the owner. Call (808) 459-4884.">
+  <!-- Ad landing page: kept out of Google search results so it doesn't compete with the home page. -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="images/lp/hero.jpg">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="landing.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <script>
+    /* ================================================================
+       GOOGLE ADS CONVERSION TRACKING
+       Fill these in from Google Ads > Goals > Conversions and the page
+       starts reporting on its own. Leave blank until then.
+         adsId      looks like  'AW-123456789'
+         callLabel  the label of your "Call from website" conversion
+         formLabel  the label of your "Quote form submitted" conversion
+       Every call tap and form submit is also pushed to window.dataLayer
+       (events 'lp_call_click', 'lp_text_click', 'lp_form_submit') in case
+       you'd rather use Google Tag Manager.
+       ================================================================ */
+    window.HPD_ADS = { adsId: '', callLabel: '', formLabel: '' };
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    if (window.HPD_ADS.adsId) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.HPD_ADS.adsId;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', window.HPD_ADS.adsId);
+    }
+    window.hpdTrack = function (event, label, extra) {
+      dataLayer.push(Object.assign({ event: event }, extra || {}));
+      var cfg = window.HPD_ADS;
+      if (cfg.adsId && label) gtag('event', 'conversion', { send_to: cfg.adsId + '/' + label });
+    };
+  </script>
+</head>
+<body class="lp">
+
+<!-- HEADER: logo + phone only -->
+<header class="lp-header">
+  <div class="lp-header-inner">
+    <img src="images/logo.png" alt="Honolulu Paint &amp; Drywall" class="lp-logo" width="415" height="126">
+    <a href="tel:+18084594884" class="lp-header-call js-call">
+      <span class="material-symbols-outlined icon-fill">call</span>
+      <span class="lp-header-num">(808) 459-4884</span>
+      <span class="lp-header-short">Call</span>
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="lp-hero">
+  <div class="lp-hero-bg" aria-hidden="true"></div>
+  <div class="container lp-hero-inner">
+    <div class="lp-hero-copy">
+      <div class="lp-badge">
+        <span class="material-symbols-outlined icon-fill" style="font-size:16px">verified</span>
+        Owned &amp; operated on Oʻahu
+      </div>
+      <h1>Honolulu Painting &amp; Drywall. <span>Free Estimates.</span></h1>
+      <p class="lp-sub">Interior painting, drywall repair and move-out fixes for homes, condos and rentals across Oʻahu. You work directly with the owner, start to finish.</p>
+      <div class="lp-cta-row">
+        <a href="tel:+18084594884" class="lp-btn-call js-call">
+          <span class="material-symbols-outlined icon-fill">call</span>
+          Call (808) 459-4884
+        </a>
+        <a href="#quote" class="lp-btn-ghost">Get a Free Quote</a>
+      </div>
+      <ul class="lp-hero-points">
+        <li><span class="material-symbols-outlined icon-fill" style="color:#FABB05">star</span> 5.0 on Google</li>
+        <li><span class="material-symbols-outlined">schedule</span> Replies within 2 hours</li>
+        <li><span class="material-symbols-outlined">calendar_today</span> Same-week scheduling</li>
+      </ul>
+    </div>
+
+    <!-- QUOTE FORM -->
+    <div class="lp-form-card" id="quote">
+      <h2>Get your free estimate</h2>
+      <p class="lp-form-note">Takes 30 seconds. We usually reply within 2 hours.</p>
+      <form class="lp-form" id="lpForm" novalidate>
+        <input type="text" name="_honey" class="lp-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="lp-field">
+          <label for="lpName">Name</label>
+          <input id="lpName" name="name" type="text" class="form-input" autocomplete="name" placeholder="Your name" required>
+        </div>
+        <div class="lp-field">
+          <label for="lpPhone">Phone</label>
+          <input id="lpPhone" name="phone" type="tel" class="form-input" autocomplete="tel" inputmode="tel" placeholder="(808) 555-0123" required>
+        </div>
+        <div class="lp-field">
+          <label for="lpJob">What do you need?</label>
+          <select id="lpJob" name="job" class="form-input">
+            <option>Interior Painting</option>
+            <option>Drywall Repair</option>
+            <option>Move-Out Touch Ups</option>
+            <option>Other / Combination</option>
+          </select>
+        </div>
+        <div class="lp-field">
+          <label for="lpArea">Neighborhood or ZIP <span class="lp-opt">(optional)</span></label>
+          <input id="lpArea" name="area" type="text" class="form-input" autocomplete="postal-code" placeholder="e.g. Kaimukī or 96816">
+        </div>
+        <div class="lp-field">
+          <label for="lpDetails">Details <span class="lp-opt">(optional)</span></label>
+          <textarea id="lpDetails" name="details" class="form-input" rows="3" placeholder="Rooms, size of repair, timing..."></textarea>
+        </div>
+        <p class="lp-form-error" id="lpError" role="alert" hidden></p>
+        <button type="submit" class="lp-btn-submit" id="lpSubmit">Get My Free Estimate</button>
+        <p class="lp-form-alt">Prefer to text photos? <a href="sms:+18084594884" class="js-text">Text (808) 459-4884</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="lp-trust">
+  <div class="container lp-trust-grid">
+    <div class="lp-trust-item"><span class="material-symbols-outlined">request_quote</span><div><strong>Free estimates</strong><span>Clear written quote, no hidden fees</span></div></div>
+    <div class="lp-trust-item"><span class="material-symbols-outlined">workspace_premium</span><div><strong>5+ years experience</strong><span>Finishes built for island conditions</span></div></div>
+    <div class="lp-trust-item"><span class="material-symbols-outlined">forum</span><div><strong>Direct with the owner</strong><span>No middlemen, no miscommunication</span></div></div>
+    <div class="lp-trust-item"><span class="material-symbols-outlined">cleaning_services</span><div><strong>Clean, on-time work</strong><span>Belongings protected, space left spotless</span></div></div>
+  </div>
+</section>
+
+<!-- BEFORE & AFTER -->
+<section class="lp-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="headline-md">Before &amp; Afters</h2>
+      <p class="body-md text-muted">Photos from real painting and drywall jobs.</p>
+    </div>
+    <div class="lp-ba-grid">
+      <figure class="lp-ba">
+        <div class="lp-ba-pair">
+          <div class="lp-ba-photo"><img src="images/lp/painting-9-before.jpg" alt="Primary bedroom before painting" loading="lazy" width="720" height="542"><span class="ba-tag ba-tag-before">Before</span></div>
+          <div class="lp-ba-photo"><img src="images/lp/painting-9-after.jpg" alt="Primary bedroom after painting" loading="lazy" width="720" height="542"><span class="ba-tag ba-tag-after">After</span></div>
+        </div>
+        <figcaption>Primary Bedroom <span>Painting</span></figcaption>
+      </figure>
+      <figure class="lp-ba">
+        <div class="lp-ba-pair">
+          <div class="lp-ba-photo"><img src="images/lp/drywall-4-before-1.jpg" alt="Damaged wall around window before drywall repair" loading="lazy" width="540" height="720"><span class="ba-tag ba-tag-before">Before</span></div>
+          <div class="lp-ba-photo"><img src="images/lp/drywall-4-after.jpg" alt="New drywall around window after repair" loading="lazy" width="720" height="542"><span class="ba-tag ba-tag-after">After</span></div>
+        </div>
+        <figcaption>New Drywall Around Window <span>Drywall</span></figcaption>
+      </figure>
+      <figure class="lp-ba">
+        <div class="lp-ba-pair">
+          <div class="lp-ba-photo"><img src="images/lp/painting-8-before.jpg" alt="Coffered ceiling before painting" loading="lazy" width="542" height="720"><span class="ba-tag ba-tag-before">Before</span></div>
+          <div class="lp-ba-photo"><img src="images/lp/painting-8-after.jpg" alt="Coffered ceiling after painting" loading="lazy" width="720" height="542"><span class="ba-tag ba-tag-after">After</span></div>
+        </div>
+        <figcaption>Coffered Ceiling <span>Painting</span></figcaption>
+      </figure>
+      <figure class="lp-ba">
+        <div class="lp-ba-pair">
+          <div class="lp-ba-photo"><img src="images/lp/drywall-2-before.jpg" alt="Wall by doorway before drywall rebuild" loading="lazy" width="540" height="720"><span class="ba-tag ba-tag-before">Before</span></div>
+          <div class="lp-ba-photo"><img src="images/lp/drywall-2-after.jpg" alt="Wall by doorway after drywall rebuild" loading="lazy" width="542" height="720"><span class="ba-tag ba-tag-after">After</span></div>
+        </div>
+        <figcaption>Wall Rebuild by Doorway <span>Drywall</span></figcaption>
+      </figure>
+      <figure class="lp-ba">
+        <div class="lp-ba-pair">
+          <div class="lp-ba-photo"><img src="images/lp/painting-7-before.jpg" alt="Primary bathroom before painting" loading="lazy" width="542" height="720"><span class="ba-tag ba-tag-before">Before</span></div>
+          <div class="lp-ba-photo"><img src="images/lp/painting-7-after.jpg" alt="Primary bathroom after painting" loading="lazy" width="720" height="542"><span class="ba-tag ba-tag-after">After</span></div>
+        </div>
+        <figcaption>Primary Bathroom <span>Painting</span></figcaption>
+      </figure>
+      <figure class="lp-ba">
+        <div class="lp-ba-pair">
+          <div class="lp-ba-photo"><img src="images/lp/deck-before-1.jpg" alt="Deck before repaint" loading="lazy" width="720" height="542"><span class="ba-tag ba-tag-before">Before</span></div>
+          <div class="lp-ba-photo"><img src="images/lp/deck-after-1.jpg" alt="Deck after repaint" loading="lazy" width="542" height="720"><span class="ba-tag ba-tag-after">After</span></div>
+        </div>
+        <figcaption>Deck Repaint <span>Painting</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="lp-section lp-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="headline-md">What I can help with</h2>
+    </div>
+    <div class="lp-services">
+      <div class="lp-service">
+        <span class="material-symbols-outlined">format_paint</span>
+        <h3>Interior Painting</h3>
+        <p>Walls, ceilings, trim and doors. Single rooms to full homes, with premium paints that hold up in Hawaiʻi's climate.</p>
+      </div>
+      <div class="lp-service">
+        <span class="material-symbols-outlined">wall_art</span>
+        <h3>Drywall Repair</h3>
+        <p>Holes, cracks and water damage patched seamlessly, with texture matched so you'll never know it was there.</p>
+      </div>
+      <div class="lp-service">
+        <span class="material-symbols-outlined">home_repair_service</span>
+        <h3>Move-Out Fixes</h3>
+        <p>Fast touch-ups and patching for renters and property managers to get deposits back and units ready.</p>
+      </div>
+    </div>
+    <p class="lp-small-jobs"><span class="material-symbols-outlined">check_circle</span> No job too small, from one hole to one room.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS + SERVICE AREA -->
+<section class="lp-section">
+  <div class="container lp-split">
+    <div>
+      <h2 class="headline-md">How it works</h2>
+      <ol class="lp-steps">
+        <li><strong>Call, text or send the form.</strong> Photos help me quote faster.</li>
+        <li><strong>Free walkthrough &amp; written quote.</strong> Clear pricing, no hidden fees.</li>
+        <li><strong>Clean work, done right.</strong> Most jobs start within 1 to 3 weeks; urgent drywall repairs often sooner.</li>
+      </ol>
+    </div>
+    <div class="lp-area">
+      <h2 class="headline-md">Serving all of Oʻahu</h2>
+      <p class="body-md text-muted">Homes, condos, rentals and businesses across the island, including:</p>
+      <ul class="lp-area-list">
+        <li>Honolulu</li><li>Kailua</li><li>Kāneʻohe</li><li>Hawaiʻi Kai</li>
+        <li>ʻAiea</li><li>Pearl City</li><li>Mililani</li><li>Kapolei</li>
+        <li>ʻEwa Beach</li><li>Waipahu</li><li>Waikīkī</li><li>Mānoa</li>
+      </ul>
+      <p class="caption text-muted" style="margin-top:12px">Not sure if you're covered? Just call.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="lp-final">
+  <div class="container" style="text-align:center">
+    <h2 class="headline-md" style="color:#fff">Ready for a free estimate?</h2>
+    <p class="body-md" style="color:var(--primary-fixed-dim);margin:8px auto 28px;max-width:460px">Call or text directly, or send the quick form and we'll get back to you within 2 hours.</p>
+    <div class="lp-cta-row lp-cta-center">
+      <a href="tel:+18084594884" class="lp-btn-call lp-btn-call-light js-call">
+        <span class="material-symbols-outlined icon-fill">call</span> Call (808) 459-4884
+      </a>
+      <a href="#quote" class="lp-btn-ghost lp-btn-ghost-light">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+<footer class="lp-footer">
+  <p>© 2025 Honolulu Paint &amp; Drywall · Oʻahu, Hawaiʻi · <a href="tel:+18084594884" class="js-call">(808) 459-4884</a></p>
+</footer>
+
+<!-- MOBILE STICKY CALL BAR -->
+<div class="lp-sticky">
+  <a href="tel:+18084594884" class="lp-sticky-call js-call"><span class="material-symbols-outlined icon-fill">call</span> Call Now</a>
+  <a href="#quote" class="lp-sticky-quote"><span class="material-symbols-outlined">request_quote</span> Free Quote</a>
+</div>
+
+<script>
+(function () {
+  // Lead delivery. FormSubmit forwards each submission to this email address
+  // (the same one already on the home page). The very first submission sends
+  // the owner a one-time "activate this form" email; click it and leads flow.
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/chadprice59@gmail.com';
+
+  // Call / text clicks
+  document.querySelectorAll('.js-call').forEach(function (a) {
+    a.addEventListener('click', function () {
+      hpdTrack('lp_call_click', HPD_ADS.callLabel, { link_location: a.className });
+    });
+  });
+  document.querySelectorAll('.js-text').forEach(function (a) {
+    a.addEventListener('click', function () { hpdTrack('lp_text_click', HPD_ADS.callLabel); });
+  });
+
+  // Remember which ad/campaign brought the visitor so it shows in the lead email
+  var params = new URLSearchParams(location.search);
+  var source = ['utm_source', 'utm_campaign', 'utm_term'].map(function (k) {
+    return params.get(k) ? k.replace('utm_', '') + '=' + params.get(k) : '';
+  }).filter(Boolean).join(', ');
+  if (params.get('gclid')) source += (source ? ', ' : '') + 'from Google Ads click';
+
+  var form = document.getElementById('lpForm');
+  var err = document.getElementById('lpError');
+  var btn = document.getElementById('lpSubmit');
+
+  function showError(msg, field) {
+    err.textContent = msg;
+    err.hidden = false;
+    if (field) field.focus();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    var name = form.name.value.trim();
+    var phone = form.phone.value.trim();
+    if (!name) return showError('Please add your name.', form.name);
+    if (phone.replace(/\D/g, '').length < 7) return showError('Please add a phone number so we can reach you.', form.phone);
+    if (form._honey.value) return; // bot
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    var data = {
+      _subject: 'New estimate request: ' + form.job.value + ' (' + name + ')',
+      _template: 'table',
+      _captcha: 'false',
+      Name: name,
+      Phone: phone,
+      'Job type': form.job.value,
+      'Neighborhood / ZIP': form.area.value.trim() || '-',
+      Details: form.details.value.trim() || '-',
+      'Came from': source || 'Landing page (/free-estimate)'
+    };
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('bad status');
+      hpdTrack('lp_form_submit', HPD_ADS.formLabel, { job_type: data['Job type'] });
+      var first = name.split(' ')[0].replace(/[<>&"]/g, '');
+      form.innerHTML = '<div class="lp-success"><span class="material-symbols-outlined icon-fill">check_circle</span>' +
+        '<h3>Got it, ' + first + '!</h3><p>We will call or text you within 2 hours. Want to speed things up? ' +
+        '<a href="sms:+18084594884" class="js-text">Text photos to (808) 459-4884</a>.</p></div>';
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Get My Free Estimate';
+      showError('Sorry, that didn’t send. Please call or text (808) 459-4884 instead.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

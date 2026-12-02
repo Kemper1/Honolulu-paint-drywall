@@ -20,5 +20,11 @@
       "destination": "/#faq",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/free-estimate",
+      "destination": "/free-estimate.html"
+    }
   ]
 }
