@@ -23,8 +23,10 @@ window.hpdSendLead = function (fields) {
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify(payload)
   }).then(function (r) {
-    if (!r.ok) throw new Error('Lead not sent (status ' + r.status + ')');
-    return r.json().catch(function () { return {}; });
+    return r.text().then(function (t) {
+      if (!r.ok) throw new Error('status ' + r.status + ': ' + t.slice(0, 200));
+      try { return JSON.parse(t); } catch (e) { return {}; }
+    });
   }).then(function (json) {
     if (json && (json.success === false || json.success === 'false')) {
       throw new Error(json.message || 'Lead not sent');

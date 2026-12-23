@@ -389,10 +389,12 @@
           ? ' Your photos were too large to send here, so please text them to <strong>(808) 459-4884</strong>.'
           : ' You can also text photos to <strong>(808) 459-4884</strong> for a faster response.';
         form.innerHTML = '<div style="text-align:center;padding:48px 24px"><span class="material-symbols-outlined icon-fill" style="font-size:56px;color:var(--secondary)">check_circle</span><h3 class="headline-sm" style="margin:20px 0 10px">Request Received!</h3><p class="body-md text-muted">Thanks ' + first + '! Chad will reach out within 2 hours.' + photoNote + '</p></div>';
-      }).catch(function () {
+      }).catch(function (e) {
         btn.disabled = false;
         btn.innerHTML = btnHtml;
-        showError('Sorry, that didn\u2019t send. Please call or text (808) 459-4884 instead.');
+        // Add ?debug to the page address to see why a send failed.
+        var why = /debug/.test(location.search) ? ' [' + (e && e.message) + ']' : '';
+        showError('Sorry, that didn\u2019t send. Please call or text (808) 459-4884 instead.' + why);
       });
     });
   })();
