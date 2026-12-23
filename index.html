@@ -371,11 +371,21 @@
         'Came from': 'Home page quote form'
       };
       if (email) fields.email = email; // becomes the Reply-To on the lead email
-      var photos = Array.prototype.slice.call(document.getElementById('photoUpload').files || []);
+      var photoInput = document.getElementById('photoUpload');
+      var photos = photoInput.files || [];
+      var photosTooBig = photos.length && !hpdPhotosFit(photos);
 
-      hpdSendLead(fields, photos).then(function (res) {
+      // Photos go by a normal form post (the only way the email service
+      // attaches files). The visitor lands on /thanks afterwards.
+      if (photos.length && !photosTooBig) {
+        hpdSubmitWithPhotos(form, fields, photoInput);
+        return;
+      }
+      if (photosTooBig) fields['Photos'] = photos.length + ' photo(s) were too large to attach. Ask the customer to text them.';
+
+      hpdSendLead(fields).then(function () {
         var first = name.split(' ')[0].replace(/[<>&"]/g, '');
-        var photoNote = res.photosSkipped
+        var photoNote = photosTooBig
           ? ' Your photos were too large to send here, so please text them to <strong>(808) 459-4884</strong>.'
           : ' You can also text photos to <strong>(808) 459-4884</strong> for a faster response.';
         form.innerHTML = '<div style="text-align:center;padding:48px 24px"><span class="material-symbols-outlined icon-fill" style="font-size:56px;color:var(--secondary)">check_circle</span><h3 class="headline-sm" style="margin:20px 0 10px">Request Received!</h3><p class="body-md text-muted">Thanks ' + first + '! Chad will reach out within 2 hours.' + photoNote + '</p></div>';

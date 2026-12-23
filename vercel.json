@@ -25,6 +25,10 @@
     {
       "source": "/free-estimate",
       "destination": "/free-estimate.html"
+    },
+    {
+      "source": "/thanks",
+      "destination": "/thanks.html"
     }
   ]
 }
