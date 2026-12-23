@@ -237,11 +237,11 @@ if (estForm) {
     estBtn.textContent = 'Sending...';
 
     hpdSendLead({
-      _subject: 'New estimate request (' + name + ')',
-      Name: name,
-      Phone: phone,
-      Details: estForm.details.value.trim() || '-',
-      'Came from': 'Gallery page form'
+      source: 'gallery',
+      name: name,
+      phone: phone,
+      details: estForm.details.value.trim(),
+      _honey: estForm._honey.value
     }).then(() => {
       estForm.innerHTML = '<div style="text-align:center;padding:32px 0"><span class="material-symbols-outlined" style="font-size:48px;color:var(--accent-teal)">check_circle</span><h3 class="headline-sm" style="margin:16px 0 8px">Request Sent!</h3><p class="body-md text-muted">Chad will be in touch within 2 hours.</p></div>';
     }).catch(() => {

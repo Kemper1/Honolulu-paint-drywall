@@ -362,31 +362,21 @@
       btn.disabled = true;
       btn.textContent = 'Sending...';
 
-      var fields = {
-        _subject: 'New quote request: ' + form.job.value + ' (' + name + ')',
-        Name: name,
-        Phone: phone || '-',
-        'Job type': form.job.value,
-        Details: form.details.value.trim() || '-',
-        'Came from': 'Home page quote form'
+      var lead = {
+        source: 'home',
+        name: name,
+        phone: phone,
+        email: email,
+        job: form.job.value,
+        details: form.details.value.trim(),
+        _honey: form._honey.value
       };
-      if (email) fields.email = email; // becomes the Reply-To on the lead email
-      var photoInput = document.getElementById('photoUpload');
-      var photos = photoInput.files || [];
-      var photosTooBig = photos.length && !hpdPhotosFit(photos);
+      var photos = document.getElementById('photoUpload').files;
 
-      // Photos go by a normal form post (the only way the email service
-      // attaches files). The visitor lands on /thanks afterwards.
-      if (photos.length && !photosTooBig) {
-        hpdSubmitWithPhotos(form, fields, photoInput);
-        return;
-      }
-      if (photosTooBig) fields['Photos'] = photos.length + ' photo(s) were too large to attach. Ask the customer to text them.';
-
-      hpdSendLead(fields).then(function () {
+      hpdSendLead(lead, photos).then(function (res) {
         var first = name.split(' ')[0].replace(/[<>&"]/g, '');
-        var photoNote = photosTooBig
-          ? ' Your photos were too large to send here, so please text them to <strong>(808) 459-4884</strong>.'
+        var photoNote = res.photosSkipped
+          ? ' Some photos couldn\u2019t be sent here, so please text them to <strong>(808) 459-4884</strong>.'
           : ' You can also text photos to <strong>(808) 459-4884</strong> for a faster response.';
         form.innerHTML = '<div style="text-align:center;padding:48px 24px"><span class="material-symbols-outlined icon-fill" style="font-size:56px;color:var(--secondary)">check_circle</span><h3 class="headline-sm" style="margin:20px 0 10px">Request Received!</h3><p class="body-md text-muted">Thanks ' + first + '! Chad will reach out within 2 hours.' + photoNote + '</p></div>';
       }).catch(function (e) {
