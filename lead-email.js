@@ -8,7 +8,7 @@
    address a one-time "Activate Form" link. Click it once and every lead
    after that arrives as a normal email.
    ================================================================ */
-window.HPD_LEAD_EMAIL = 'contact@honolulupaintanddrywall.com';
+window.HPD_LEAD_EMAIL = 'chad@honolulupaintanddrywall.com';
 
 /* Sends a lead. `fields` is a plain object of label -> value.
    `files` is an optional array of File objects (photos).
