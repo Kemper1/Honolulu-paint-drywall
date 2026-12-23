@@ -226,7 +226,7 @@
       <p class="body-md text-muted">Still have a question?</p>
       <div class="faq-contact-actions">
         <a href="tel:+18084594884" class="btn-secondary" style="padding:12px 24px;font-size:15px"><span class="material-symbols-outlined" style="font-size:18px">call</span> Call (808) 459-4884</a>
-        <a href="mailto:chadprice59@gmail.com" class="btn-secondary" style="padding:12px 24px;font-size:15px"><span class="material-symbols-outlined" style="font-size:18px">mail</span> Email Me</a>
+        <a href="mailto:contact@honolulupaintanddrywall.com" class="btn-secondary" style="padding:12px 24px;font-size:15px"><span class="material-symbols-outlined" style="font-size:18px">mail</span> Email Me</a>
       </div>
     </div>
   </div>
@@ -240,23 +240,24 @@
       <h2 class="headline-md" style="color:#fff">Ready to Refresh Your Space?</h2>
       <p class="body-md" style="color:var(--primary-fixed-dim);margin-top:8px">Fill out the form below or text photos to (808) 459-4884. Chad usually responds within 2 hours.</p>
     </div>
-    <form class="quote-form">
+    <form class="quote-form" novalidate>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="form-grid">
         <div class="form-field">
           <label class="label-bold" style="font-size:12px;color:var(--text-main);display:block;margin-bottom:6px">Full Name</label>
-          <input type="text" placeholder="John Doe" class="form-input">
+          <input type="text" name="name" autocomplete="name" placeholder="John Doe" class="form-input" required>
         </div>
         <div class="form-field">
           <label class="label-bold" style="font-size:12px;color:var(--text-main);display:block;margin-bottom:6px">Phone Number</label>
-          <input type="tel" placeholder="(808) 555-0123" class="form-input">
+          <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(808) 555-0123" class="form-input">
         </div>
         <div class="form-field full-width">
           <label class="label-bold" style="font-size:12px;color:var(--text-main);display:block;margin-bottom:6px">Email Address</label>
-          <input type="email" placeholder="john@example.com" class="form-input">
+          <input type="email" name="email" autocomplete="email" placeholder="john@example.com" class="form-input">
         </div>
         <div class="form-field full-width">
           <label class="label-bold" style="font-size:12px;color:var(--text-main);display:block;margin-bottom:6px">Job Type</label>
-          <select class="form-input">
+          <select name="job" class="form-input">
             <option>Interior Painting</option>
             <option>Drywall Repair</option>
             <option>Move-Out Touch Ups</option>
@@ -265,7 +266,7 @@
         </div>
         <div class="form-field full-width">
           <label class="label-bold" style="font-size:12px;color:var(--text-main);display:block;margin-bottom:6px">Project Details &amp; Message</label>
-          <textarea class="form-input" rows="4" placeholder="Tell me about what needs to be done..."></textarea>
+          <textarea name="details" class="form-input" rows="4" placeholder="Tell me about what needs to be done..."></textarea>
         </div>
         <div class="form-field full-width upload-zone" id="uploadZone" onclick="document.getElementById('photoUpload').click()" style="cursor:pointer">
           <input type="file" id="photoUpload" name="photos" multiple accept="image/*" style="display:none" onchange="updateUploadLabel(this)">
@@ -273,6 +274,7 @@
           <span class="label-bold" style="font-size:13px;color:var(--primary);display:block" id="uploadLabel">Upload Photos of the Area (Optional)</span>
           <span class="caption text-muted" style="display:block;margin-top:4px">Click to browse — helps me provide a faster, more accurate quote.</span>
         </div>
+        <p class="quote-form-error" role="alert" hidden style="color:#b3261e;font-size:14px;margin:0"></p>
         <div class="form-field full-width">
           <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:16px;font-size:15px">
             Send My Photos &amp; Get a Quote
@@ -318,6 +320,7 @@
 <div style="height:64px;display:none" class="mobile-spacer"></div>
 
 <script src="nav.js"></script>
+<script src="lead-email.js"></script>
 <script>
   if (window.innerWidth < 768) {
     document.querySelector('.mobile-spacer').style.display = 'block';
@@ -332,15 +335,57 @@
     }
   }
 
-  document.querySelector('.quote-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const name = this.querySelector('input[type="text"]').value.trim();
-    if (!name) {
-      this.querySelector('input[type="text"]').focus();
-      return;
+  (function () {
+    var form = document.querySelector('.quote-form');
+    var err = form.querySelector('.quote-form-error');
+    var btn = form.querySelector('button[type="submit"]');
+    var btnHtml = btn.innerHTML;
+
+    function showError(msg, field) {
+      err.textContent = msg;
+      err.hidden = false;
+      if (field) field.focus();
     }
-    this.innerHTML = '<div style="text-align:center;padding:48px 24px"><span class="material-symbols-outlined icon-fill" style="font-size:56px;color:var(--secondary)">check_circle</span><h3 class="headline-sm" style="margin:20px 0 10px">Request Received!</h3><p class="body-md text-muted">Thanks ' + name.split(' ')[0] + '! Chad will reach out within 2 hours. You can also text photos to <strong>(808) 459-4884</strong> for a faster response.</p></div>';
-  });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      var name = form.name.value.trim();
+      var phone = form.phone.value.trim();
+      var email = form.email.value.trim();
+      if (!name) return showError('Please add your name.', form.name);
+      if (phone.replace(/\D/g, '').length < 7 && !/.+@.+\..+/.test(email)) {
+        return showError('Please add a phone number or email so Chad can reach you.', form.phone);
+      }
+      if (form._honey.value) return; // bot
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      var fields = {
+        _subject: 'New quote request: ' + form.job.value + ' (' + name + ')',
+        Name: name,
+        Phone: phone || '-',
+        'Job type': form.job.value,
+        Details: form.details.value.trim() || '-',
+        'Came from': 'Home page quote form'
+      };
+      if (email) fields.email = email; // becomes the Reply-To on the lead email
+      var photos = Array.prototype.slice.call(document.getElementById('photoUpload').files || []);
+
+      hpdSendLead(fields, photos).then(function (res) {
+        var first = name.split(' ')[0].replace(/[<>&"]/g, '');
+        var photoNote = res.photosSkipped
+          ? ' Your photos were too large to send here, so please text them to <strong>(808) 459-4884</strong>.'
+          : ' You can also text photos to <strong>(808) 459-4884</strong> for a faster response.';
+        form.innerHTML = '<div style="text-align:center;padding:48px 24px"><span class="material-symbols-outlined icon-fill" style="font-size:56px;color:var(--secondary)">check_circle</span><h3 class="headline-sm" style="margin:20px 0 10px">Request Received!</h3><p class="body-md text-muted">Thanks ' + first + '! Chad will reach out within 2 hours.' + photoNote + '</p></div>';
+      }).catch(function () {
+        btn.disabled = false;
+        btn.innerHTML = btnHtml;
+        showError('Sorry, that didn\u2019t send. Please call or text (808) 459-4884 instead.');
+      });
+    });
+  })();
 </script>
 </body>
 </html>

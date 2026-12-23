@@ -263,12 +263,10 @@
   <a href="#quote" class="lp-sticky-quote"><span class="material-symbols-outlined">request_quote</span> Free Quote</a>
 </div>
 
+<script src="lead-email.js"></script>
 <script>
 (function () {
-  // Lead delivery. FormSubmit forwards each submission to this email address
-  // (the same one already on the home page). The very first submission sends
-  // the owner a one-time "activate this form" email; click it and leads flow.
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/chadprice59@gmail.com';
+  // Lead delivery lives in lead-email.js (one address for every form on the site).
 
   // Call / text clicks
   document.querySelectorAll('.js-call').forEach(function (a) {
@@ -311,8 +309,6 @@
 
     var data = {
       _subject: 'New estimate request: ' + form.job.value + ' (' + name + ')',
-      _template: 'table',
-      _captcha: 'false',
       Name: name,
       Phone: phone,
       'Job type': form.job.value,
@@ -321,12 +317,7 @@
       'Came from': source || 'Landing page (/free-estimate)'
     };
 
-    fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    }).then(function (r) {
-      if (!r.ok) throw new Error('bad status');
+    hpdSendLead(data).then(function () {
       hpdTrack('lp_form_submit', HPD_ADS.formLabel, { job_type: data['Job type'] });
       var first = name.split(' ')[0].replace(/[<>&"]/g, '');
       form.innerHTML = '<div class="lp-success"><span class="material-symbols-outlined icon-fill">check_circle</span>' +
