@@ -81,14 +81,14 @@
       <ul class="lp-hero-points">
         <li><span class="material-symbols-outlined icon-fill" style="color:#FABB05">star</span> 5.0 on Google</li>
         <li><span class="material-symbols-outlined">schedule</span> Replies within 2 hours</li>
-        <li><span class="material-symbols-outlined">calendar_today</span> Same-week scheduling</li>
+        <li><span class="material-symbols-outlined">calendar_today</span> Same-week urgent repairs</li>
       </ul>
     </div>
 
     <!-- QUOTE FORM -->
     <div class="lp-form-card" id="quote">
       <h2>Get your free estimate</h2>
-      <p class="lp-form-note">Takes 30 seconds. We usually reply within 2 hours.</p>
+      <p class="lp-form-note">Takes 30 seconds. I usually reply within 2 hours during the day.</p>
       <form class="lp-form" id="lpForm" novalidate>
         <input type="text" name="_honey" class="lp-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="lp-field">
@@ -223,7 +223,7 @@
       <ol class="lp-steps">
         <li><strong>Call, text or send the form.</strong> Photos help me quote faster.</li>
         <li><strong>Free walkthrough &amp; written quote.</strong> Clear pricing, no hidden fees.</li>
-        <li><strong>Clean work, done right.</strong> Most jobs start within 1 to 3 weeks; urgent drywall repairs often sooner.</li>
+        <li><strong>Clean work, done right.</strong> Most jobs start within 1 to 3 weeks; urgent drywall repairs often the same week.</li>
       </ol>
     </div>
     <div class="lp-area">
@@ -243,7 +243,7 @@
 <section class="lp-final">
   <div class="container" style="text-align:center">
     <h2 class="headline-md" style="color:#fff">Ready for a free estimate?</h2>
-    <p class="body-md" style="color:var(--primary-fixed-dim);margin:8px auto 28px;max-width:460px">Call or text directly, or send the quick form and we'll get back to you within 2 hours.</p>
+    <p class="body-md" style="color:var(--primary-fixed-dim);margin:8px auto 28px;max-width:460px">Call or text directly, or send the quick form and I'll get back to you, usually within 2 hours during the day.</p>
     <div class="lp-cta-row lp-cta-center">
       <a href="tel:+18084594884" class="lp-btn-call lp-btn-call-light js-call">
         <span class="material-symbols-outlined icon-fill">call</span> Call (808) 459-4884
@@ -301,7 +301,7 @@
     var name = form.name.value.trim();
     var phone = form.phone.value.trim();
     if (!name) return showError('Please add your name.', form.name);
-    if (phone.replace(/\D/g, '').length < 7) return showError('Please add a phone number so we can reach you.', form.phone);
+    if (phone.replace(/\D/g, '').length < 7) return showError('Please add a phone number so I can reach you.', form.phone);
     if (form._honey.value) return; // bot
 
     btn.disabled = true;
@@ -322,7 +322,7 @@
       hpdTrack('lp_form_submit', HPD_ADS.formLabel, { job_type: data.job });
       var first = name.split(' ')[0].replace(/[<>&"]/g, '');
       form.innerHTML = '<div class="lp-success"><span class="material-symbols-outlined icon-fill">check_circle</span>' +
-        '<h3>Got it, ' + first + '!</h3><p>We will call or text you within 2 hours. Want to speed things up? ' +
+        '<h3>Got it, ' + first + '!</h3><p>I\u2019ll call or text you, usually within 2 hours during the day. Want to speed things up? ' +
         '<a href="sms:+18084594884" class="js-text">Text photos to (808) 459-4884</a>.</p></div>';
     }).catch(function () {
       btn.disabled = false;

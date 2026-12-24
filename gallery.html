@@ -66,34 +66,12 @@
     <div class="est-card">
       <div class="est-card-deco"></div>
       <h2 class="headline-md" style="margin-bottom:12px">See something you like?</h2>
-      <p class="body-lg text-muted" style="max-width:480px;margin:0 auto 40px">Let's talk about bringing the same level of craftsmanship to your next project.</p>
-      <form class="est-form" novalidate>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <div class="est-form-header">
-          <span class="material-symbols-outlined" style="color:var(--accent-teal)">mail</span>
-          <h3 class="headline-sm">Request an Estimate</h3>
-        </div>
-        <div class="est-grid">
-          <div class="est-field">
-            <label class="label-bold" style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:6px">Name</label>
-            <input type="text" name="name" autocomplete="name" placeholder="Jane Doe" class="form-input" required>
-          </div>
-          <div class="est-field">
-            <label class="label-bold" style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:6px">Phone Number</label>
-            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(808) 555-0123" class="form-input" required>
-          </div>
-          <div class="est-field full">
-            <label class="label-bold" style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:6px">Project Details</label>
-            <textarea name="details" class="form-input" rows="3" placeholder="Briefly describe what you need done..."></textarea>
-          </div>
-          <p class="est-form-error" role="alert" hidden style="color:#b3261e;font-size:14px;margin:0;grid-column:1/-1"></p>
-          <div class="est-field full">
-            <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:16px;font-size:15px">
-              Send Request <span class="material-symbols-outlined" style="font-size:18px">send</span>
-            </button>
-          </div>
-        </div>
-      </form>
+      <p class="body-lg text-muted" style="max-width:480px;margin:0 auto 40px">Send me a few details and photos of your project, or call or text me directly.</p>
+      <div class="est-actions">
+        <a href="index.html#quote" class="btn-primary">Get a Free Quote <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span></a>
+        <a href="tel:+18084594884" class="btn-secondary"><span class="material-symbols-outlined" style="font-size:18px">call</span> Call (808) 459-4884</a>
+        <a href="sms:+18084594884" class="btn-secondary"><span class="material-symbols-outlined" style="font-size:18px">sms</span> Text Photos</a>
+      </div>
     </div>
   </div>
 </section>
@@ -112,7 +90,6 @@
 </footer>
 
 <script src="nav.js"></script>
-<script src="lead-email.js"></script>
 <script>
 // Before & after jobs. To add one, put the photos in images/before-after/ and add a line here.
 // "during" is optional: an in-progress shot that shows up when someone opens the photos full size.
@@ -215,42 +192,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') step(-1);
   if (e.key === 'ArrowRight') step(1);
 });
-
-// Estimate form
-const estForm = document.querySelector('.est-form');
-if (estForm) {
-  const estErr = estForm.querySelector('.est-form-error');
-  const estBtn = estForm.querySelector('button[type="submit"]');
-  const estBtnHtml = estBtn.innerHTML;
-  const estError = (msg, field) => { estErr.textContent = msg; estErr.hidden = false; if (field) field.focus(); };
-
-  estForm.addEventListener('submit', e => {
-    e.preventDefault();
-    estErr.hidden = true;
-    const name = estForm.name.value.trim();
-    const phone = estForm.phone.value.trim();
-    if (!name) return estError('Please add your name.', estForm.name);
-    if (phone.replace(/\D/g, '').length < 7) return estError('Please add a phone number so Chad can reach you.', estForm.phone);
-    if (estForm._honey.value) return; // bot
-
-    estBtn.disabled = true;
-    estBtn.textContent = 'Sending...';
-
-    hpdSendLead({
-      source: 'gallery',
-      name: name,
-      phone: phone,
-      details: estForm.details.value.trim(),
-      _honey: estForm._honey.value
-    }).then(() => {
-      estForm.innerHTML = '<div style="text-align:center;padding:32px 0"><span class="material-symbols-outlined" style="font-size:48px;color:var(--accent-teal)">check_circle</span><h3 class="headline-sm" style="margin:16px 0 8px">Request Sent!</h3><p class="body-md text-muted">Chad will be in touch within 2 hours.</p></div>';
-    }).catch(() => {
-      estBtn.disabled = false;
-      estBtn.innerHTML = estBtnHtml;
-      estError('Sorry, that didn\u2019t send. Please call or text (808) 459-4884 instead.');
-    });
-  });
-}
 </script>
 </body>
 </html>
